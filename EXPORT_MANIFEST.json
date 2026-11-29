@@ -1,0 +1,628 @@
+{
+  "contract_version": "1.1.0",
+  "files": [
+    {
+      "bytes": 1150,
+      "path": "contract/fixtures/maps-autocomplete.json",
+      "sha256": "78e0db27c6cf2b1606a97d73ba30170e0e2b2ebbd23d6632f90dd9fbb34d7f0c"
+    },
+    {
+      "bytes": 1286,
+      "path": "contract/fixtures/maps-coordinate-precision.json",
+      "sha256": "039a380c5ad6802b1d764c3e466d67a25fceed6508a116d5edf5af7df1102142"
+    },
+    {
+      "bytes": 1121,
+      "path": "contract/fixtures/maps-directions.json",
+      "sha256": "7a361be22a0c9c81f48c3635144b45b15c7ef0a5929fbb2daf8eae339e4fd275"
+    },
+    {
+      "bytes": 935,
+      "path": "contract/fixtures/maps-distance-matrix.json",
+      "sha256": "988025d8be2b0653906d17e084063d75ee346c2485a87c530f5ad7d156b06e89"
+    },
+    {
+      "bytes": 807,
+      "path": "contract/fixtures/maps-error-rate-limited.json",
+      "sha256": "214523aebcd12b9658d0e35e77195da5480c0fd8b57a63d7cc3c993f33ad2108"
+    },
+    {
+      "bytes": 1002,
+      "path": "contract/fixtures/maps-forward-geocode.json",
+      "sha256": "f714e9babcfe11f818bb5e5a141af695698367907fccae91c275388ce7780524"
+    },
+    {
+      "bytes": 1253,
+      "path": "contract/fixtures/maps-place-details.json",
+      "sha256": "ed1d09028f13d9de1897dbdd7e4c93752c2576be10067e37d2a281c446f46d20"
+    },
+    {
+      "bytes": 1309,
+      "path": "contract/fixtures/maps-reverse-geocode.json",
+      "sha256": "581876a8644ad42d2b0f5960243ce283fd68bc5167425945f5ef75e9a86aeb53"
+    },
+    {
+      "bytes": 1381,
+      "path": "contract/fixtures/maps-search-places.json",
+      "sha256": "c28cb010560f60ded954fe0071e05497f47c56ad7d1538de29f8ebb852e5ba52"
+    },
+    {
+      "bytes": 814,
+      "path": "contract/fixtures/maps-validate-address.json",
+      "sha256": "db39b6e1d4d1f03f3ff75438beec7617094844ed58b0e2ac941c845a630b07fb"
+    },
+    {
+      "bytes": 1960,
+      "path": "contract/fixtures/tracking-history-populated.json",
+      "sha256": "56258d3e02e790b1fc8059af860dd64cf9625cb5472da5ed06f80477f2208ad1"
+    },
+    {
+      "bytes": 12486,
+      "path": "contract/baseline/operations.json",
+      "sha256": "cde0b9b96ad21b1563dedb5a016dccde4eca268061fe333477fc554d699e2e75"
+    },
+    {
+      "bytes": 1817,
+      "path": "CHANGELOG.md",
+      "sha256": "3432ac15209f0a663f473e7bb01c81babee41ba5f173f0165498bb2ab856e0e6"
+    },
+    {
+      "bytes": 11560,
+      "path": "LICENSE",
+      "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5"
+    },
+    {
+      "bytes": 1360,
+      "path": "NOTICE",
+      "sha256": "6187418d04354977c99cd63eb1c495a00d8ac0af456c283d18dcc7aa8987399d"
+    },
+    {
+      "bytes": 949,
+      "path": "Package.swift",
+      "sha256": "dfa08fd3ba0a8ef1f730aa90f3414ad8e6255364880b95af33df43b8bd8a2e6d"
+    },
+    {
+      "bytes": 6916,
+      "path": "README.md",
+      "sha256": "daee84dc63eee95149ba4e6bd0ecb8ab9089409e4a43adf5a6fe5cfd62259c5c"
+    },
+    {
+      "bytes": 2904,
+      "path": "Sources/BardiyaMap/APIs/AddressValidationAPI.swift",
+      "sha256": "0073644bf0a9f55980703f3860413b39e47247e1e496574e83cf4b06d91b8949"
+    },
+    {
+      "bytes": 11356,
+      "path": "Sources/BardiyaMap/APIs/ClientTokensAPI.swift",
+      "sha256": "5fb6072c1964abf53a1a88d8386f56cac053f11f792d8ac65b24ea4952f996bf"
+    },
+    {
+      "bytes": 3598,
+      "path": "Sources/BardiyaMap/APIs/DirectionsAPI.swift",
+      "sha256": "9819131f373f250256818bb5b93564adc04a519d91967ff802e87376cdeada6f"
+    },
+    {
+      "bytes": 3184,
+      "path": "Sources/BardiyaMap/APIs/DistanceMatrixAPI.swift",
+      "sha256": "fc0570b47174794ef322ff177d79152e22f30c922917c815a2190f5333f36327"
+    },
+    {
+      "bytes": 7980,
+      "path": "Sources/BardiyaMap/APIs/GeocodingAPI.swift",
+      "sha256": "907ab97c571474a0f8f601e09de73ee0986be6dec7327812522afdd95639cdb1"
+    },
+    {
+      "bytes": 3771,
+      "path": "Sources/BardiyaMap/APIs/HealthAPI.swift",
+      "sha256": "e319ba86eb4b67dea944b2007dae0bfb51f32b8c3cca37cb6b3dddf5f9bd0e06"
+    },
+    {
+      "bytes": 6074,
+      "path": "Sources/BardiyaMap/APIs/MapsAPI.swift",
+      "sha256": "361f5ecb85fb282e9a54db671502ad8b9443e5b64953a73448e5560a51e4e86c"
+    },
+    {
+      "bytes": 11644,
+      "path": "Sources/BardiyaMap/APIs/PlacesAPI.swift",
+      "sha256": "c8e5e6a98f241b1a39c6d756a410dc710f0168be879d11e71bbd8a59ea9c343b"
+    },
+    {
+      "bytes": 7787,
+      "path": "Sources/BardiyaMap/APIs/SubscriptionsAPI.swift",
+      "sha256": "25ded0fb2c886823faa7832d45d113c01bd0920a51efdf4ede3773f7b2b90388"
+    },
+    {
+      "bytes": 39543,
+      "path": "Sources/BardiyaMap/APIs/TrackingAPI.swift",
+      "sha256": "dba29abd8a6f1e1ab1171357171ab36d089fc064a09d9fb9e34a7e463c2b7005"
+    },
+    {
+      "bytes": 20890,
+      "path": "Sources/BardiyaMap/APIs/WebhooksAPI.swift",
+      "sha256": "d594439565927d761a9cb6dbc70f45474ceb85ab83272d766f6978d6cde11b42"
+    },
+    {
+      "bytes": 21563,
+      "path": "Sources/BardiyaMap/Client/BardiyaClient.swift",
+      "sha256": "1e9d3a4300e149d4973a2216c1adbd9f4328f0403463feb70c0b1e5adf6b96a4"
+    },
+    {
+      "bytes": 4963,
+      "path": "Sources/BardiyaMap/Client/BardiyaCrypto.swift",
+      "sha256": "c2a7974d281b6f6c215dd762777c69ca536ed542fc34d35a985fdf17fc2b4acf"
+    },
+    {
+      "bytes": 7025,
+      "path": "Sources/BardiyaMap/Client/BardiyaError.swift",
+      "sha256": "d4b179b747765260857fda521f1d70b86a3cf1528cf96e70ddbee8e308203b42"
+    },
+    {
+      "bytes": 7375,
+      "path": "Sources/BardiyaMap/Client/BardiyaInterceptor.swift",
+      "sha256": "79a1f7fe507faa24bb26dfc6ae59a5e9cbc12a5072a6ebacd7231f9b26e725be"
+    },
+    {
+      "bytes": 3597,
+      "path": "Sources/BardiyaMap/Client/BardiyaMaps.swift",
+      "sha256": "ec2adf4792e8ddf2efa709b7b06df83b24c5d84fb3ee2b36b956a87bfa550b5e"
+    },
+    {
+      "bytes": 2653,
+      "path": "Sources/BardiyaMap/Client/BardiyaOptions.swift",
+      "sha256": "7c1709abad67e6f4c97ac7e9404997ba5a7c3458a8fda6509313e910955d08d6"
+    },
+    {
+      "bytes": 4551,
+      "path": "Sources/BardiyaMap/Client/BardiyaRetryPolicy.swift",
+      "sha256": "7543bbaea59f5210e41e4e8a0e54dbdec6dc8bec18a077b2eaf0297d68edb828"
+    },
+    {
+      "bytes": 2698,
+      "path": "Sources/BardiyaMap/Client/IngestClient.swift",
+      "sha256": "3c03f11cfaf1ac9062b9cd450733d2f7a1a4ccdc9a0d55163763da1eeb79f34c"
+    },
+    {
+      "bytes": 2760,
+      "path": "Sources/BardiyaMap/Client/SseFrame.swift",
+      "sha256": "33da5b13549ed364f18c50251acad6ab7ddbf47e22ba53fa20f94498b968ee79"
+    },
+    {
+      "bytes": 7534,
+      "path": "Sources/BardiyaMap/Client/TrackingStream.swift",
+      "sha256": "7dec69394b5d3c75c97e100b1da4d51c35cafd71a66243369e4d1f15138be1c4"
+    },
+    {
+      "bytes": 2806,
+      "path": "Sources/BardiyaMap/Client/WebhookSignature.swift",
+      "sha256": "e418a5b8879efb531fcdaf4ea7617d19a324e99c485f85aeac7f1df9e9d2b619"
+    },
+    {
+      "bytes": 4587,
+      "path": "Sources/BardiyaMap/Infrastructure/APIHelper.swift",
+      "sha256": "3ba653d2c4ea578e56f829d22aff501625b04467195eab27c1811b809d63137a"
+    },
+    {
+      "bytes": 8059,
+      "path": "Sources/BardiyaMap/Infrastructure/APIs.swift",
+      "sha256": "ef8629f98d29ca7712ed0a7ca8faed1cf72d84d0dd57b80b2637c2ea03277c27"
+    },
+    {
+      "bytes": 2160,
+      "path": "Sources/BardiyaMap/Infrastructure/CodableHelper.swift",
+      "sha256": "51610a99e09254032d7e073f25ba7c2808f6ad8d78af5d39999b5996d9ad70f1"
+    },
+    {
+      "bytes": 6883,
+      "path": "Sources/BardiyaMap/Infrastructure/Extensions.swift",
+      "sha256": "66a4a7428aaf9e5fe995916f1e53fa0506c7620173fc627008c450d30e776458"
+    },
+    {
+      "bytes": 1792,
+      "path": "Sources/BardiyaMap/Infrastructure/JSONDataEncoding.swift",
+      "sha256": "9ff83f8a534ad433193c04597632a2bd3f929625b85153cf068fcb0b0f6366eb"
+    },
+    {
+      "bytes": 932,
+      "path": "Sources/BardiyaMap/Infrastructure/JSONEncodingHelper.swift",
+      "sha256": "27511e3381d68184ac8b0df584c85aee91e56f00ebbc21c373c73b6e973cc2e8"
+    },
+    {
+      "bytes": 6322,
+      "path": "Sources/BardiyaMap/Infrastructure/JSONValue.swift",
+      "sha256": "d41606780f92a08e1379ffa78db2d9fbc8e80805c4eb858f4fa87631d053a617"
+    },
+    {
+      "bytes": 4574,
+      "path": "Sources/BardiyaMap/Infrastructure/Models.swift",
+      "sha256": "e1d64c3c81772b3fa39342e29e13ac8a01844c6b1f09c6a0705d06e4b8845dcc"
+    },
+    {
+      "bytes": 614,
+      "path": "Sources/BardiyaMap/Infrastructure/OpenAPIMutex.swift",
+      "sha256": "d28c1c60a4fe0ee0c6ff7abbffc9d389f74e9b1e0a2c7a0f9310acb26cfb13a7"
+    },
+    {
+      "bytes": 1767,
+      "path": "Sources/BardiyaMap/Infrastructure/OpenISO8601DateFormatter.swift",
+      "sha256": "632cb4275e0c28c679549df8fb7a5d4223f712e2d771454b71c04ddc5418ec2b"
+    },
+    {
+      "bytes": 416,
+      "path": "Sources/BardiyaMap/Infrastructure/SynchronizedDictionary.swift",
+      "sha256": "a8c58645f533006fb245ebbe3f943cb6c09a16e70653e07d928576b7025db518"
+    },
+    {
+      "bytes": 35205,
+      "path": "Sources/BardiyaMap/Infrastructure/URLSessionImplementations.swift",
+      "sha256": "d0f6fb324edefddf8b9df335a7abec29f2eb5178567e9273a33ccf0e54f826c1"
+    },
+    {
+      "bytes": 6431,
+      "path": "Sources/BardiyaMap/Infrastructure/Validation.swift",
+      "sha256": "bf9295acc70296b3c9ac3b35f94491544d681af85949b21bd0428651e2c93e85"
+    },
+    {
+      "bytes": 1372,
+      "path": "Sources/BardiyaMap/Models/AddressComponents.swift",
+      "sha256": "555661fa9b0cb0b5f96231bd834012ce8524d02e5aec67ab6f0942c6bda2f448"
+    },
+    {
+      "bytes": 791,
+      "path": "Sources/BardiyaMap/Models/AddressValidationPublicRequest.swift",
+      "sha256": "29b828b2fa7f1fefeb992642232c0e9f41ab1f048a852b106f305b85f94a33c8"
+    },
+    {
+      "bytes": 1762,
+      "path": "Sources/BardiyaMap/Models/AddressValidationResponse.swift",
+      "sha256": "65d66d48bd49a89743594feee97933b7c6dd0e992e3fb74babfed2eff9da582b"
+    },
+    {
+      "bytes": 723,
+      "path": "Sources/BardiyaMap/Models/AddressValidationResponseValidation.swift",
+      "sha256": "ed4b463ddaf100d04b435cee6b15e41e095e03afa16dde63a97d29583eda893f"
+    },
+    {
+      "bytes": 2431,
+      "path": "Sources/BardiyaMap/Models/AdministrativeArea.swift",
+      "sha256": "82eb16c64a46f22e9027e72db02bdb9a5e891462a172079219e5df6bbf7111df"
+    },
+    {
+      "bytes": 1019,
+      "path": "Sources/BardiyaMap/Models/AutocompleteResponse.swift",
+      "sha256": "4fd7397a8f928e49b632a777d3947761cf6278c616abde60a768aa95eb990472"
+    },
+    {
+      "bytes": 1790,
+      "path": "Sources/BardiyaMap/Models/AutocompleteSuggestion.swift",
+      "sha256": "a377e07bb854f8341e8f596fa6f65d8490ccd3c23fd414c73cca5716e3ba91f2"
+    },
+    {
+      "bytes": 663,
+      "path": "Sources/BardiyaMap/Models/BardiyaErrorEnvelope.swift",
+      "sha256": "1b005eaebb141c2dc49766b5ceb2bbe3d51d736815c3acb83c2e06b825d18c08"
+    },
+    {
+      "bytes": 1163,
+      "path": "Sources/BardiyaMap/Models/BardiyaErrorEnvelopeError.swift",
+      "sha256": "7e66014f0d9e4fefddc29f080a2232f62a94fee539a83907391d8572bd36e083"
+    },
+    {
+      "bytes": 1869,
+      "path": "Sources/BardiyaMap/Models/ClientToken.swift",
+      "sha256": "5cf0272fdbe4986b19d754a3ddb00663de13f0374fbf3fee4a248c07476c7caf"
+    },
+    {
+      "bytes": 798,
+      "path": "Sources/BardiyaMap/Models/ClientTokenList.swift",
+      "sha256": "edff8ca428b2196e474bd2a4f190fe06408410bdf221bacaf523a891de66c019"
+    },
+    {
+      "bytes": 2195,
+      "path": "Sources/BardiyaMap/Models/ClientTokenMinted.swift",
+      "sha256": "58c4d6ea5ccb129464511311bd283e4d13bdf220671e0dbde81f4aae2dd87235"
+    },
+    {
+      "bytes": 1107,
+      "path": "Sources/BardiyaMap/Models/Coordinate.swift",
+      "sha256": "1dbd81c940f25a94c884539182fbde134ded905d2eb354f7c6d73933377689af"
+    },
+    {
+      "bytes": 3060,
+      "path": "Sources/BardiyaMap/Models/DirectionsPublicRequest.swift",
+      "sha256": "5a893e1430eef02adb5d97415507e611d3b9a44013ef8eeefb7bc87255f5ebaa"
+    },
+    {
+      "bytes": 3202,
+      "path": "Sources/BardiyaMap/Models/DirectionsResponse.swift",
+      "sha256": "de48f91461b7721320ae1f53ec015e2a96b8f4277c4c9fad556ca22ed87690a2"
+    },
+    {
+      "bytes": 1379,
+      "path": "Sources/BardiyaMap/Models/DistanceMatrixPublicRequest.swift",
+      "sha256": "f80314bc3c05b6caf1a5828c1aa60801b818baeb1d247b6db5424cb43f281bd5"
+    },
+    {
+      "bytes": 2151,
+      "path": "Sources/BardiyaMap/Models/DistanceMatrixResponse.swift",
+      "sha256": "412a2570dea8e6f8aad8524cbb3158d0ced0f6faf558186f3cd84bd22d5ec3d5"
+    },
+    {
+      "bytes": 1266,
+      "path": "Sources/BardiyaMap/Models/GeocodeResponse.swift",
+      "sha256": "ac08ac39d17c2fa589fe8d5b3ff3c32f7049614a87072563a115c9e77ff79f97"
+    },
+    {
+      "bytes": 3386,
+      "path": "Sources/BardiyaMap/Models/GeocodeResult.swift",
+      "sha256": "40e34968b81ca40c3e1263bf571e069104f9d1e0c1f80f05ccc36dadfd50ab33"
+    },
+    {
+      "bytes": 732,
+      "path": "Sources/BardiyaMap/Models/HealthLiveResponse.swift",
+      "sha256": "0a3b2dcc42913db55161377ac19b772a48d91aa2bcff48fc690e92fde1f523ee"
+    },
+    {
+      "bytes": 2491,
+      "path": "Sources/BardiyaMap/Models/HealthReadyResponse.swift",
+      "sha256": "b664a07d56962dd76f68f179e816c4cb8e95a95fed1394285e188fa81ff15583"
+    },
+    {
+      "bytes": 1409,
+      "path": "Sources/BardiyaMap/Models/HistoryPage.swift",
+      "sha256": "2e405a56b0d45623ca672e9d655f074c7014273f57aefd5a5f0fdeeade24b48c"
+    },
+    {
+      "bytes": 3623,
+      "path": "Sources/BardiyaMap/Models/HistoryPoint.swift",
+      "sha256": "c166af8386ac97a60100017a164e3fa389c8b71cd78d011bfdc6e96d7e4aa209"
+    },
+    {
+      "bytes": 679,
+      "path": "Sources/BardiyaMap/Models/HTTPValidationError.swift",
+      "sha256": "f3c199a8cb1722cd69adf5c17b7a60b631273fc23ea8982e2e12424d4bd9fb72"
+    },
+    {
+      "bytes": 1175,
+      "path": "Sources/BardiyaMap/Models/Landmark.swift",
+      "sha256": "11694f5bf4c031ef382566cb04a2ad505cdcbf450bb871ebd212bf6c4d8798ab"
+    },
+    {
+      "bytes": 429,
+      "path": "Sources/BardiyaMap/Models/LocationInner.swift",
+      "sha256": "3f9fc14fbe4c919fd1cbfec01fca51b64e8f97708dd610f413f6bfd0363113fe"
+    },
+    {
+      "bytes": 1335,
+      "path": "Sources/BardiyaMap/Models/MatrixCellError.swift",
+      "sha256": "5495139a15d63896d3d274d3a7404a04dbf02d57f5bce3cb20f5fc4f2083ae46"
+    },
+    {
+      "bytes": 1224,
+      "path": "Sources/BardiyaMap/Models/ModelValidationError.swift",
+      "sha256": "354cd65fdeb1c7ecb3cfade7341e9e09fe31a490439010bc44eaed5a1a2fb08b"
+    },
+    {
+      "bytes": 5156,
+      "path": "Sources/BardiyaMap/Models/PlaceDetails.swift",
+      "sha256": "48803eae2ebfc51dcf5f0a3b96bf75eb315450bd6f63361986a688078de08ceb"
+    },
+    {
+      "bytes": 1123,
+      "path": "Sources/BardiyaMap/Models/PlaceSearchResponse.swift",
+      "sha256": "1cf73b82cc26ce258f17cded203d0ab94d9dac157ea742b9de2136efef4e38a0"
+    },
+    {
+      "bytes": 3271,
+      "path": "Sources/BardiyaMap/Models/PlaceSummary.swift",
+      "sha256": "835a246897bd63b8c153502ea15ea75f464b0235c0d8be1d94d0fbb7a4f318d2"
+    },
+    {
+      "bytes": 1528,
+      "path": "Sources/BardiyaMap/Models/PublicClientTokenMintRequest.swift",
+      "sha256": "1ac145528494ffa6a5491c5e73a1dafa27dd54c8894b64dbffefd0844e6b2891"
+    },
+    {
+      "bytes": 1127,
+      "path": "Sources/BardiyaMap/Models/PublicCoordinate.swift",
+      "sha256": "c7c25de3de82b3fe64c83b0361573a01ba716e5d0bc417b1cf83d98ea174f3e9"
+    },
+    {
+      "bytes": 1272,
+      "path": "Sources/BardiyaMap/Models/PublicIngestBySubjectCreate.swift",
+      "sha256": "d2428966bd9b92a2d4bdbbf36d9a8789aa4c384d13b31b58b477f45f62580b5f"
+    },
+    {
+      "bytes": 1769,
+      "path": "Sources/BardiyaMap/Models/PublicSessionCreate.swift",
+      "sha256": "e82006bd0d5fbc7adeff2bed56e11343ef030241e2f373c541f868cff7512810"
+    },
+    {
+      "bytes": 1052,
+      "path": "Sources/BardiyaMap/Models/PublicSessionListResponse.swift",
+      "sha256": "8d1f420e3a3c3a221f7595b9d482a9b0518f8190f6bebb9e2b8086c05c55eca3"
+    },
+    {
+      "bytes": 2658,
+      "path": "Sources/BardiyaMap/Models/PublicSessionResponse.swift",
+      "sha256": "5f22eaead731395601e274111f1c0f14c9df999c4ca8524cb81f4c67bf82fe31"
+    },
+    {
+      "bytes": 2641,
+      "path": "Sources/BardiyaMap/Models/PublicStateResponse.swift",
+      "sha256": "9cad691e19cd5e1a9d746acc6322a3423b52dcbf98fe7e70c2d059be5f2314d6"
+    },
+    {
+      "bytes": 1228,
+      "path": "Sources/BardiyaMap/Models/PublicSubjectRef.swift",
+      "sha256": "38ff954d48add157d26f19291ea70a5da567d6d4550b027b370b9bda816b5d36"
+    },
+    {
+      "bytes": 1043,
+      "path": "Sources/BardiyaMap/Models/PublicSubscriptionCreate.swift",
+      "sha256": "9cb7acd0276d5efcf5f536f41953ecc8b5eaeff9f7fe3abfbfe224767a523411"
+    },
+    {
+      "bytes": 1454,
+      "path": "Sources/BardiyaMap/Models/ReverseGeocodeComponents.swift",
+      "sha256": "caa44be51130588ee9f7d4973773c31feef0b8c9b93adf003686bcefce57d84f"
+    },
+    {
+      "bytes": 2768,
+      "path": "Sources/BardiyaMap/Models/ReverseGeocodeResponse.swift",
+      "sha256": "5b28c1bb3dbdcbd4e7cdf02fc19f72c570a1ef97f86e7825c7a1f5e2305d4880"
+    },
+    {
+      "bytes": 3515,
+      "path": "Sources/BardiyaMap/Models/Route.swift",
+      "sha256": "572e9699c95ae06adaf4f8b094d6987fba9986f9896d87bccef2f5b0001b83fe"
+    },
+    {
+      "bytes": 980,
+      "path": "Sources/BardiyaMap/Models/StreetMatch.swift",
+      "sha256": "638f1350f891d20a44258fe8f7a5dae2b2889bce800e47c11fe74e962f69ff5b"
+    },
+    {
+      "bytes": 1402,
+      "path": "Sources/BardiyaMap/Models/Subscription.swift",
+      "sha256": "6e100b21a1bcecc9a90bff32d0b80448da443b62c9b6e50039f873b69565f9d5"
+    },
+    {
+      "bytes": 802,
+      "path": "Sources/BardiyaMap/Models/SubscriptionList.swift",
+      "sha256": "c7e639af10d61efbcafb1128dbf6ae6a221485f062a374da53b9a5400a184796"
+    },
+    {
+      "bytes": 2786,
+      "path": "Sources/BardiyaMap/Models/TrackingBatchEventResult.swift",
+      "sha256": "4043b4507392cd767fb361b2f23096059d6ea29ba2e212ef69967c63af8a9947"
+    },
+    {
+      "bytes": 942,
+      "path": "Sources/BardiyaMap/Models/TrackingBatchIngestRequest.swift",
+      "sha256": "db45cf54b92103983eab076952f94ce854b0ca1fc3a10e03d6f6a50098a5e5f3"
+    },
+    {
+      "bytes": 1692,
+      "path": "Sources/BardiyaMap/Models/TrackingBatchIngestResponse.swift",
+      "sha256": "d261fe410f834f8de731a314daa444ba48e9105314dc7d03a91571199236a823"
+    },
+    {
+      "bytes": 817,
+      "path": "Sources/BardiyaMap/Models/TrackingCredentialResponse.swift",
+      "sha256": "8bc259e0876d6209230fbd51e8a43f523106b3cf91c282a9cff03dcbe3c834b0"
+    },
+    {
+      "bytes": 3586,
+      "path": "Sources/BardiyaMap/Models/TrackingFleetBatchEvent.swift",
+      "sha256": "69374aabc402c88bf1b4af139faa578af1d0365afeb2475b54cefc0c433e22f7"
+    },
+    {
+      "bytes": 2983,
+      "path": "Sources/BardiyaMap/Models/TrackingFleetBatchEventResult.swift",
+      "sha256": "31935d5a168e24cd836c76ed519a14eee041c4bd7dbc51ad5faa0f87809ff7d5"
+    },
+    {
+      "bytes": 862,
+      "path": "Sources/BardiyaMap/Models/TrackingFleetBatchIngestRequest.swift",
+      "sha256": "8a9f817ed1002ba42104c34ebad8a3ed1875d980a5285e1595d4a7fb2ec3bc76"
+    },
+    {
+      "bytes": 1696,
+      "path": "Sources/BardiyaMap/Models/TrackingFleetBatchIngestResponse.swift",
+      "sha256": "ac4de2b1c38a68d64653e92757e3f0a2c77be8cc34a76bcfa62495fa266dca0e"
+    },
+    {
+      "bytes": 3671,
+      "path": "Sources/BardiyaMap/Models/TrackingIngestEventCreate.swift",
+      "sha256": "b31c23758f3b42c5791f0b0fd167424e9233bfa8de055b0bb443fb985e96c356"
+    },
+    {
+      "bytes": 2347,
+      "path": "Sources/BardiyaMap/Models/TrackingIngestResponse.swift",
+      "sha256": "fc9c19dc04bd27d03c10ba776c12f2cf00820d62d30293368f3844c941a25f06"
+    },
+    {
+      "bytes": 2546,
+      "path": "Sources/BardiyaMap/Models/Waypoint.swift",
+      "sha256": "2c44e7311538b8370eaf7268a202506591b9dbdf7b95df5f5e471321f4791c1a"
+    },
+    {
+      "bytes": 1038,
+      "path": "Sources/BardiyaMap/Models/WebhookCreate.swift",
+      "sha256": "e9ac9a096a916ce44d92abb93783264a5318047ae9436545dd3975f6a9460352"
+    },
+    {
+      "bytes": 1060,
+      "path": "Sources/BardiyaMap/Models/WebhookDeliveryListResponse.swift",
+      "sha256": "d0d7967b6a744d8d0fd5e6e4152564a6e107d1954f54236d86d09adead726241"
+    },
+    {
+      "bytes": 3127,
+      "path": "Sources/BardiyaMap/Models/WebhookDeliveryResponse.swift",
+      "sha256": "f687e20c8df90d29596cfc3a25efd5e797a145d78ae5f9dc7ba458eebd37a252"
+    },
+    {
+      "bytes": 1028,
+      "path": "Sources/BardiyaMap/Models/WebhookListResponse.swift",
+      "sha256": "433828b8c2567ee604f1cb355dfbff204a9e82a18e74875e54e9c937871d805d"
+    },
+    {
+      "bytes": 1966,
+      "path": "Sources/BardiyaMap/Models/WebhookResponse.swift",
+      "sha256": "b1a9ac9eebbf5da0d61f4110d6529d72ea91dc78ff4e8dfc52938a464aaa63f2"
+    },
+    {
+      "bytes": 1242,
+      "path": "Sources/BardiyaMap/Models/WebhookUpdate.swift",
+      "sha256": "ec775ca478231d5c753c5c336e6a5170db32c21b31a2887af701d3f85a40b608"
+    },
+    {
+      "bytes": 748,
+      "path": "Tests/BardiyaMapTests/BardiyaOptionsTests.swift",
+      "sha256": "e7cd19112178a2cd693c60e1532619a7a72553a5bdeebaa8212496b1b5905463"
+    },
+    {
+      "bytes": 1009,
+      "path": "Tests/BardiyaMapTests/ContractCorpus.swift",
+      "sha256": "33344241209775f0b2b29211683941be333e643dbb7483b35d2494da36c1b522"
+    },
+    {
+      "bytes": 3369,
+      "path": "Tests/BardiyaMapTests/ContractCoverageTests.swift",
+      "sha256": "e978afd663f4bc43ec10253a010d8fb934a81de0ad41e051b93c1fe96bf58c01"
+    },
+    {
+      "bytes": 8420,
+      "path": "Tests/BardiyaMapTests/ErrorAndRetryTests.swift",
+      "sha256": "a000e006e02e2c8f6f06af7be90b4830ee87d8b3ef741ad36603270faa4fd06b"
+    },
+    {
+      "bytes": 1497,
+      "path": "Tests/BardiyaMapTests/HistoryFixtureTests.swift",
+      "sha256": "90aac6c46cd8f1d4efa8130b2c7500fc94c8f407bca7aa0c16a00cc229d8f9a0"
+    },
+    {
+      "bytes": 10819,
+      "path": "Tests/BardiyaMapTests/LiveConformanceTests.swift",
+      "sha256": "bbc1497cf454cd0b21e96bf5cffd7436c35b090282b556511a4a44a521a37d03"
+    },
+    {
+      "bytes": 2541,
+      "path": "Tests/BardiyaMapTests/MapsTests.swift",
+      "sha256": "722d85b500fb2b4c8db9537da9f9abce354827a8fad7f6fe37b020635f423ef6"
+    },
+    {
+      "bytes": 1965,
+      "path": "Tests/BardiyaMapTests/SseParserTests.swift",
+      "sha256": "02c36247b08f8df64a1542e7fd13169780cb3cfa8909f175d7f7f100952133c6"
+    },
+    {
+      "bytes": 4130,
+      "path": "Tests/BardiyaMapTests/WebhookSignatureTests.swift",
+      "sha256": "d790e89702ddc3b9b67fec7ababd908c6d798737b884f05937ef596796f883b1"
+    }
+  ],
+  "module_path": null,
+  "package": "swift",
+  "sdk_version": "0.1.0"
+}
