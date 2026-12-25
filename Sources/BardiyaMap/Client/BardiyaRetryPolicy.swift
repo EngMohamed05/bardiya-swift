@@ -67,10 +67,13 @@ public enum BardiyaRetryPolicy {
         readPlanePathPrefixes.contains { path.hasPrefix($0) }
     }
 
-    /// The full read-plane rule: only GET/HEAD on a read prefix (not streams) are rewritten.
+    /// The full read-plane rule: only GET/HEAD on a read prefix (not streams or shift integrity) are rewritten.
     public static func shouldUseReadPlane(method: String, path: String) -> Bool {
         let verb = method.uppercased()
-        return (verb == "GET" || verb == "HEAD") && isReadPlanePath(path) && !path.hasSuffix("/stream")
+        return (verb == "GET" || verb == "HEAD")
+            && isReadPlanePath(path)
+            && !path.hasSuffix("/stream")
+            && !path.hasSuffix("/integrity")
     }
 
     public static func isTransient(_ statusCode: Int) -> Bool {

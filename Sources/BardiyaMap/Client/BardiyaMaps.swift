@@ -58,7 +58,7 @@ public enum BardiyaMaps {
     /// renderer ever has to guess. Malformed positions are skipped.
     public static func routeCoordinates(_ route: Route) -> [BardiyaCoordinate] {
         guard
-            let geometry = route.geometry,
+            case let .dictionary(geometry)? = route.geometry,
             case let .array(positions)? = geometry["coordinates"]
         else {
             return []

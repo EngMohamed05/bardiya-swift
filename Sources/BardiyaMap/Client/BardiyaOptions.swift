@@ -38,7 +38,7 @@ public struct BardiyaOptions: Sendable {
         maxRetries: Int = 2,
         retryBaseDelay: TimeInterval = 0.25,
         maxRetryAfter: TimeInterval = 30,
-        userAgent: String = "bardiya-map-swift/0.1.0"
+        userAgent: String = "bardiya-map-swift/0.2.0"
     ) {
         self.mapsAPIKey = mapsAPIKey
         self.trackingAPIKey = trackingAPIKey

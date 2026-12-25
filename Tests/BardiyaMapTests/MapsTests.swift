@@ -33,13 +33,13 @@ final class MapsTests: XCTestCase {
 
     func testGeoJsonCoordinatesKeepLongitudeLatitudeOrder() {
         let route = Route(
-            geometry: [
+            geometry: .dictionary([
                 "type": .string("LineString"),
                 "coordinates": .array([
                     .array([.double(31.2357), .double(30.0444)]),
                     .array([.double(31.3209), .double(30.0626)]),
                 ]),
-            ]
+            ])
         )
 
         let coordinates = BardiyaMaps.routeCoordinates(route)
@@ -53,13 +53,13 @@ final class MapsTests: XCTestCase {
 
     func testMalformedPositionsAreSkipped() {
         let route = Route(
-            geometry: [
+            geometry: .dictionary([
                 "coordinates": .array([
                     .array([.double(31.2357)]),
                     .array([.string("nope"), .double(30.0444)]),
                     .array([.int(31), .int(30)]),
                 ])
-            ]
+            ])
         )
         let coordinates = BardiyaMaps.routeCoordinates(route)
         XCTAssertEqual(coordinates.count, 1)

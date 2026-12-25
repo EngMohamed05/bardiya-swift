@@ -26,14 +26,25 @@ public final class BardiyaClient: @unchecked Sendable {
     public let trackingConfiguration: BardiyaMapAPIConfiguration
 
     private let streamConfiguration: URLSessionConfiguration
+    private let requestBuilderFactory: BardiyaURLSessionRequestBuilderFactory
     private let trackingAPIKey: String?
 
-    public init(options: BardiyaOptions = BardiyaOptions()) {
+    public init(
+        options: BardiyaOptions = BardiyaOptions(),
+        protocolClasses: [AnyClass]? = nil
+    ) {
         self.options = options
+
+        let factory = BardiyaURLSessionRequestBuilderFactory(
+            timeout: options.timeout,
+            protocolClasses: protocolClasses
+        )
+        self.requestBuilderFactory = factory
 
         let interceptor = BardiyaInterceptor(
             baseURL: options.baseURL,
             readBaseURL: options.readPlaneEnabled ? options.readBaseURL : nil,
+            timeout: options.timeout,
             maxRetries: options.maxRetries,
             baseDelay: options.retryBaseDelay,
             maxRetryAfter: options.maxRetryAfter,
@@ -53,12 +64,14 @@ public final class BardiyaClient: @unchecked Sendable {
         mapsConfiguration = BardiyaMapAPIConfiguration(
             basePath: basePath,
             customHeaders: mapsHeaders,
+            requestBuilderFactory: factory,
             apiResponseQueue: .global(),
             interceptor: interceptor
         )
         trackingConfiguration = BardiyaMapAPIConfiguration(
             basePath: basePath,
             customHeaders: trackingHeaders,
+            requestBuilderFactory: factory,
             apiResponseQueue: .global(),
             interceptor: interceptor
         )
@@ -67,6 +80,9 @@ public final class BardiyaClient: @unchecked Sendable {
         streamConfiguration.timeoutIntervalForRequest = 300
         streamConfiguration.timeoutIntervalForResource = .greatestFiniteMagnitude
         streamConfiguration.httpAdditionalHeaders = trackingHeaders
+        if let protocolClasses, !protocolClasses.isEmpty {
+            streamConfiguration.protocolClasses = protocolClasses
+        }
         self.streamConfiguration = streamConfiguration
 
         trackingAPIKey = options.trackingAPIKey
@@ -317,6 +333,21 @@ public final class BardiyaClient: @unchecked Sendable {
                 to: to,
                 limit: limit,
                 cursor: cursor,
+                apiConfiguration: self.trackingConfiguration
+            )
+        }
+    }
+
+    public func getSessionIntegrity(
+        _ sessionId: UUID,
+        includeRoadMatch: Bool? = nil,
+        eventsLimit: Int? = nil
+    ) async throws -> PublicSessionIntegrityReport {
+        try await translate {
+            try await TrackingAPI.getSessionIntegrity(
+                sessionId: sessionId,
+                includeRoadMatch: includeRoadMatch,
+                eventsLimit: eventsLimit,
                 apiConfiguration: self.trackingConfiguration
             )
         }
@@ -573,9 +604,11 @@ public final class BardiyaClient: @unchecked Sendable {
             credential: credential,
             organizationId: organizationId,
             userAgent: options.userAgent,
+            timeout: options.timeout,
             maxRetries: options.maxRetries,
             retryBaseDelay: options.retryBaseDelay,
-            maxRetryAfter: options.maxRetryAfter
+            maxRetryAfter: options.maxRetryAfter,
+            requestBuilderFactory: requestBuilderFactory
         )
     }
 

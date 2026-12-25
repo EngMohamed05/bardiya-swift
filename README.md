@@ -4,7 +4,7 @@ Official Swift client for the Bardiya Map API: Places, Geocoding, Directions,
 Distance Matrix, Address Validation, map style and tiles, Tracking, location
 history, Realtime (SSE) and webhooks.
 
-- 39 of 39 published contract operations.
+- 40 of 40 published contract operations (including `getSessionIntegrity`).
 - Swift 6 language mode, zero external dependencies, `async`/`await` with typed
   errors.
 - Two credential families kept apart (`X-API-Key` for maps, `Authorization:
@@ -17,7 +17,7 @@ history, Realtime (SSE) and webhooks.
   MapLibre.
 
 **Status: published.** Swift Package Manager resolves the package from the
-public mirror repository at tag `0.1.0`. CocoaPods is not used.
+public mirror repository (`0.2.0` release train). CocoaPods is not used.
 
 ## Qualification
 
@@ -42,7 +42,7 @@ build or rendering evidence.
 Add the package:
 
 ```swift
-.package(url: "https://github.com/EngMohamed05/bardiya-swift", from: "0.1.0")
+.package(url: "https://github.com/EngMohamed05/bardiya-swift", from: "0.2.0")
 ```
 
 and depend on the `BardiyaMap` product:

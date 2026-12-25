@@ -11,6 +11,7 @@ import FoundationNetworking
 final class BardiyaInterceptor: OpenAPIInterceptor, @unchecked Sendable {
     private let baseURL: URL?
     private let readBaseURL: URL?
+    private let timeout: TimeInterval
     private let maxRetries: Int
     private let baseDelay: TimeInterval
     private let maxRetryAfter: TimeInterval
@@ -22,6 +23,7 @@ final class BardiyaInterceptor: OpenAPIInterceptor, @unchecked Sendable {
     init(
         baseURL: URL? = nil,
         readBaseURL: URL?,
+        timeout: TimeInterval = 15,
         maxRetries: Int,
         baseDelay: TimeInterval,
         maxRetryAfter: TimeInterval,
@@ -29,6 +31,7 @@ final class BardiyaInterceptor: OpenAPIInterceptor, @unchecked Sendable {
     ) {
         self.baseURL = baseURL
         self.readBaseURL = readBaseURL
+        self.timeout = max(0.001, timeout)
         self.maxRetries = max(0, maxRetries)
         self.baseDelay = max(0, baseDelay)
         self.maxRetryAfter = max(0, maxRetryAfter)
@@ -41,20 +44,23 @@ final class BardiyaInterceptor: OpenAPIInterceptor, @unchecked Sendable {
         requestBuilder: RequestBuilder<T>,
         completion: @Sendable @escaping (Result<URLRequest, Error>) -> Void
     ) {
+        var request = urlRequest
+        request.timeoutInterval = timeout
+
         let key = ObjectIdentifier(requestBuilder)
         let fallenBack = lock.bardiyaWithLock { fallbackToWritePlane.contains(key) }
         guard
             !fallenBack,
             let readBaseURL,
-            let url = urlRequest.url,
+            let url = request.url,
             BardiyaRetryPolicy.shouldUseReadPlane(
-                method: urlRequest.httpMethod ?? requestBuilder.method,
+                method: request.httpMethod ?? requestBuilder.method,
                 path: url.path
             ),
             var components = URLComponents(url: url, resolvingAgainstBaseURL: false),
             let target = URLComponents(url: readBaseURL, resolvingAgainstBaseURL: false)
         else {
-            completion(.success(urlRequest))
+            completion(.success(request))
             return
         }
 
@@ -63,10 +69,9 @@ final class BardiyaInterceptor: OpenAPIInterceptor, @unchecked Sendable {
         components.port = target.port
 
         guard let rewritten = components.url else {
-            completion(.success(urlRequest))
+            completion(.success(request))
             return
         }
-        var request = urlRequest
         request.url = rewritten
         completion(.success(request))
     }

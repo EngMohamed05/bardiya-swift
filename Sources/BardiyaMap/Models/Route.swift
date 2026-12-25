@@ -14,13 +14,13 @@ public struct Route: Sendable, Codable, Hashable {
     public var distance: Double?
     /** Seconds. */
     public var duration: Double?
-    /** GeoJSON LineString. */
-    public var geometry: [String: JSONValue]?
+    /** Route geometry: GeoJSON LineString object when geometries=geojson, encoded polyline string when geometries=polyline or polyline6, or null. */
+    public var geometry: JSONValue?
     public var legs: [[String: JSONValue]]?
     public var weight: Double?
     public var weightName: String?
 
-    public init(distance: Double? = nil, duration: Double? = nil, geometry: [String: JSONValue]? = nil, legs: [[String: JSONValue]]? = nil, weight: Double? = nil, weightName: String? = nil) {
+    public init(distance: Double? = nil, duration: Double? = nil, geometry: JSONValue? = nil, legs: [[String: JSONValue]]? = nil, weight: Double? = nil, weightName: String? = nil) {
         self.distance = distance
         self.duration = duration
         self.geometry = geometry
@@ -74,7 +74,7 @@ public struct Route: Sendable, Codable, Hashable {
 
         distance = try container.decodeIfPresent(Double.self, forKey: .distance)
         duration = try container.decodeIfPresent(Double.self, forKey: .duration)
-        geometry = try container.decodeIfPresent([String: JSONValue].self, forKey: .geometry)
+        geometry = try container.decodeIfPresent(JSONValue.self, forKey: .geometry)
         legs = try container.decodeIfPresent([[String: JSONValue]].self, forKey: .legs)
         weight = try container.decodeIfPresent(Double.self, forKey: .weight)
         weightName = try container.decodeIfPresent(String.self, forKey: .weightName)

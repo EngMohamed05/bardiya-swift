@@ -12,7 +12,9 @@ public struct DistanceMatrixPublicRequest: Sendable, Codable, Hashable {
     public static let destinationsRule = ArrayRule(minItems: 1, maxItems: 100, uniqueItems: false)
     public static let originsRule = ArrayRule(minItems: 1, maxItems: 100, uniqueItems: false)
     public static let profileRule = StringRule(minLength: nil, maxLength: 20, pattern: nil)
+    /** The default deployment accepts at most 25 destinations and at most 625 elements (origins x destinations). A larger request is rejected with 413 request_too_large. The schema bound stays looser than the enforced limit so a deployment that raises MAPS_MAX_MATRIX_ORIGINS / MAPS_MAX_MATRIX_DESTINATIONS / MAPS_MAX_MATRIX_ELEMENTS is not rejected here; read the enforced values from GET /console/services quota or the documentation. */
     public var destinations: [PublicCoordinate]
+    /** The default deployment accepts at most 25 origins and at most 625 elements (origins x destinations). A larger request is rejected with 413 request_too_large. The schema bound stays looser than the enforced limit so a deployment that raises MAPS_MAX_MATRIX_ORIGINS / MAPS_MAX_MATRIX_DESTINATIONS / MAPS_MAX_MATRIX_ELEMENTS is not rejected here; read the enforced values from GET /console/services quota or the documentation. */
     public var origins: [PublicCoordinate]
     public var profile: String? = "driving"
 

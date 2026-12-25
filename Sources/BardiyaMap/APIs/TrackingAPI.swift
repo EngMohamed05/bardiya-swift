@@ -199,6 +199,58 @@ open class TrackingAPI {
     }
 
     /**
+     Get shift integrity report
+     
+     - parameter sessionId: (path)  
+     - parameter includeRoadMatch: (query) When true, samples up to 80 history points through OSRM /match for road adherence. (optional, default to false)
+     - parameter eventsLimit: (query) Maximum number of recent integrity events returned (newest first). (optional, default to 100)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: PublicSessionIntegrityReport
+     */
+    open class func getSessionIntegrity(sessionId: UUID, includeRoadMatch: Bool? = nil, eventsLimit: Int? = nil, apiConfiguration: BardiyaMapAPIConfiguration = BardiyaMapAPIConfiguration.shared) async throws(ErrorResponse) -> PublicSessionIntegrityReport {
+        return try await getSessionIntegrityWithRequestBuilder(sessionId: sessionId, includeRoadMatch: includeRoadMatch, eventsLimit: eventsLimit, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Get shift integrity report
+     - GET /v1/tracking/sessions/{session_id}/integrity
+     - Returns the shift integrity report for a tracking session: shared trust scores, dead-man liveness state, incident counts, attributed silence gaps, recent integrity events, and optional OSRM road-match adherence metrics.
+     - Bearer Token:
+       - type: http
+       - name: TrackingBearer
+     - parameter sessionId: (path)  
+     - parameter includeRoadMatch: (query) When true, samples up to 80 history points through OSRM /match for road adherence. (optional, default to false)
+     - parameter eventsLimit: (query) Maximum number of recent integrity events returned (newest first). (optional, default to 100)
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<PublicSessionIntegrityReport> 
+     */
+    open class func getSessionIntegrityWithRequestBuilder(sessionId: UUID, includeRoadMatch: Bool? = nil, eventsLimit: Int? = nil, apiConfiguration: BardiyaMapAPIConfiguration = BardiyaMapAPIConfiguration.shared) -> RequestBuilder<PublicSessionIntegrityReport> {
+        var localVariablePath = "/v1/tracking/sessions/{session_id}/integrity"
+        let sessionIdPreEscape = "\(APIHelper.mapValueToPathItem(sessionId))"
+        let sessionIdPostEscape = sessionIdPreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{session_id}", with: sessionIdPostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        var localVariableUrlComponents = URLComponents(string: localVariableURLString)
+        let localVariableQueryParameters: [String: (wrappedValue: (any Sendable)?, isExplode: Bool)] = [
+            "include_road_match": (wrappedValue: includeRoadMatch?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+            "events_limit": (wrappedValue: eventsLimit?.asParameter(codableHelper: apiConfiguration.codableHelper), isExplode: true),
+        ]
+        localVariableUrlComponents?.queryItems = APIHelper.mapValuesToQueryItems(localVariableQueryParameters)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<PublicSessionIntegrityReport>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "GET", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: true, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Get current tracking state
      
      - parameter sessionId: (path)  

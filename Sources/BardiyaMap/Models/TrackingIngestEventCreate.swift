@@ -21,6 +21,7 @@ public struct TrackingIngestEventCreate: Sendable, Codable, Hashable {
     public var batteryPct: Int?
     public var clientEventId: UUID
     public var clientSeq: Int
+    public var deviceSignals: TrackingDeviceSignals?
     public var eventType: EventType? = .location
     public var headingDeg: Double?
     public var latitude: Double?
@@ -28,12 +29,13 @@ public struct TrackingIngestEventCreate: Sendable, Codable, Hashable {
     public var recordedAt: Date
     public var speedMps: Double?
 
-    public init(accuracyM: Double? = nil, altitudeM: Double? = nil, batteryPct: Int? = nil, clientEventId: UUID, clientSeq: Int, eventType: EventType? = .location, headingDeg: Double? = nil, latitude: Double? = nil, longitude: Double? = nil, recordedAt: Date, speedMps: Double? = nil) {
+    public init(accuracyM: Double? = nil, altitudeM: Double? = nil, batteryPct: Int? = nil, clientEventId: UUID, clientSeq: Int, deviceSignals: TrackingDeviceSignals? = nil, eventType: EventType? = .location, headingDeg: Double? = nil, latitude: Double? = nil, longitude: Double? = nil, recordedAt: Date, speedMps: Double? = nil) {
         self.accuracyM = accuracyM
         self.altitudeM = altitudeM
         self.batteryPct = batteryPct
         self.clientEventId = clientEventId
         self.clientSeq = clientSeq
+        self.deviceSignals = deviceSignals
         self.eventType = eventType
         self.headingDeg = headingDeg
         self.latitude = latitude
@@ -48,6 +50,7 @@ public struct TrackingIngestEventCreate: Sendable, Codable, Hashable {
         case batteryPct = "battery_pct"
         case clientEventId = "client_event_id"
         case clientSeq = "client_seq"
+        case deviceSignals = "device_signals"
         case eventType = "event_type"
         case headingDeg = "heading_deg"
         case latitude
@@ -65,6 +68,7 @@ public struct TrackingIngestEventCreate: Sendable, Codable, Hashable {
         try container.encodeIfPresent(batteryPct, forKey: .batteryPct)
         try container.encode(clientEventId, forKey: .clientEventId)
         try container.encode(clientSeq, forKey: .clientSeq)
+        try container.encodeIfPresent(deviceSignals, forKey: .deviceSignals)
         try container.encodeIfPresent(eventType, forKey: .eventType)
         try container.encodeIfPresent(headingDeg, forKey: .headingDeg)
         try container.encodeIfPresent(latitude, forKey: .latitude)

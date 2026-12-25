@@ -18,13 +18,16 @@ public struct IngestClient: Sendable {
         credential: String,
         organizationId: String,
         userAgent: String,
+        timeout: TimeInterval = 15,
         maxRetries: Int,
         retryBaseDelay: TimeInterval,
-        maxRetryAfter: TimeInterval
+        maxRetryAfter: TimeInterval,
+        requestBuilderFactory: RequestBuilderFactory = URLSessionRequestBuilderFactory()
     ) {
         self.organizationId = organizationId
         let interceptor = BardiyaInterceptor(
             readBaseURL: nil,
+            timeout: timeout,
             maxRetries: maxRetries,
             baseDelay: retryBaseDelay,
             maxRetryAfter: maxRetryAfter
@@ -35,6 +38,7 @@ public struct IngestClient: Sendable {
                 "User-Agent": userAgent,
                 "Authorization": "Bearer \(credential)",
             ],
+            requestBuilderFactory: requestBuilderFactory,
             apiResponseQueue: .global(),
             interceptor: interceptor
         )

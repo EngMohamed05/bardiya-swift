@@ -33,6 +33,7 @@ final class ContractCoverageTests: XCTestCase {
         "getSession": BardiyaClient.getSession,
         "endSession": BardiyaClient.endSession,
         "getHistory": BardiyaClient.getHistory,
+        "getSessionIntegrity": BardiyaClient.getSessionIntegrity,
         "issueIngestToken": BardiyaClient.issueIngestToken,
         "sendLocation": BardiyaClient.sendLocation,
         "sendLocationBatch": BardiyaClient.sendLocationBatch,
@@ -58,7 +59,7 @@ final class ContractCoverageTests: XCTestCase {
         let entries = baseline?["operations"] as? [[String: Any]]
         let published = Set((entries ?? []).compactMap { $0["operation_id"] as? String })
 
-        XCTAssertEqual(published.count, 39)
+        XCTAssertEqual(published.count, 40)
         XCTAssertEqual(Set(operations.keys), published, "the Swift SDK maps exactly the published operations")
     }
 }
